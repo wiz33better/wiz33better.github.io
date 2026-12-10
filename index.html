@@ -6,13 +6,14 @@
 <meta name="claude:search" content="A hacker-style developer portfolio with an interactive terminal where visitors type commands like help, projects and skills. Shows a student's Python, C and security projects, skills and contact links. Neon red on black with a glitching code-character grid background that lights up near the cursor.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Chakra+Petch:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#06040a;--panel:rgba(16,6,10,.8);--line:#5a1424;--text:#ecd5da;--dim:#b08e95;
   --amber:#ff2a47;--cyan:#ff6b7f;--red:#ffb454;
-  --mono:"Share Tech Mono",ui-monospace,Menlo,Consolas,monospace;
-  --sans:"Chakra Petch",system-ui,-apple-system,Segoe UI,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Space Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;
   color-scheme:dark;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -46,9 +47,6 @@ h2{text-shadow:0 0 10px rgba(255,31,61,.55)}
 .row{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);align-items:center}
 .row label{color:var(--amber);white-space:nowrap}
 #in{flex:1;background:none;border:0;color:var(--text);font:inherit;min-width:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.chips button{font:13px var(--mono);background:none;color:var(--cyan);border:1px solid var(--line);border-radius:4px;padding:3px 10px;cursor:pointer}
-.chips button:hover{border-color:var(--cyan)}
 section{padding:48px 0 8px}
 h2{font-family:var(--mono);font-weight:400;font-size:22px;margin:0 0 18px;color:var(--amber)}
 h2::before{content:"~/";color:var(--dim)}
@@ -142,7 +140,6 @@ next();
   <div id="out" aria-live="polite"></div>
   <form class="row" id="f" autocomplete="off"><label for="in">guest@wizz33:~$</label><input id="in" spellcheck="false" autocapitalize="off" aria-label="Terminal command"></form>
 </div>
-<div class="chips" id="chips"></div>
 
 <section id="about"><h2>About</h2>
   <p>wizz_33</p>
@@ -150,7 +147,7 @@ next();
   <p>I mostly live in OSINT, Python, and C/C++. Python for gluing tools together, C and C++ for seeing what's really going on underneath. I play CTFs because nothing teaches you faster than a challenge that doesn't want to be solved.</p>
   <p>Right now I'm digging into how systems fail, reading other people's write-ups at 2 a.m., and building my own tools instead of just running someone else's.</p>
   <p>Curious first, loud never. Everything is a puzzle if you look long enough.</p>
-  <p style="margin-top:1rem;color:var(--amb);font-family:'Share Tech Mono',monospace;font-size:.85rem;">hack the planet.</p>
+  <p style="margin-top:1rem;color:var(--amb);font-family:var(--mono);font-size:.85rem;">hack the planet.</p>
 </section>
 
 <section id="projects"><h2>Projects</h2>
@@ -288,7 +285,6 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
 var out=document.getElementById('out');
 var f=document.getElementById('f');
 var inp=f.querySelector('input'),lab=f.querySelector('label');
-var chips=document.getElementById('chips');
 out.innerHTML='';
 var t0=Date.now(),hist=[],hi=0,cwd=['home','guest'],typing=false;
 function esc(s){return String(s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;')}
@@ -496,10 +492,6 @@ inp.addEventListener('keydown',function(e){
  }
 });
 out.addEventListener('click',function(){inp.focus({preventScroll:true})});
-['help','ls','cat about.txt','neofetch','ctf'].forEach(function(n){
- var b=document.createElement('button');b.type='button';b.textContent=n;
- b.onclick=function(){run(n);inp.focus({preventScroll:true})};chips.appendChild(b);
-});
 setLab();
 typeIntro(['whoami','cat skills.txt','cat status.txt'],0);
 })();
