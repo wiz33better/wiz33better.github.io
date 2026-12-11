@@ -305,12 +305,20 @@ contact   : line = the sentence shown. github = your profile URL (it also become
     "crypto"
    ],
    "eventUrl": "https://ctftime.org/event/3519/",
-   "writeupUrl": "",
+   "writeupUrl": "hash-mismatch.html",
    "team": ""
   }
  ],
  "ctfProfileUrl": "",
- "writeups": [],
+ "writeups": [
+  {
+   "title": "Hash Mismatch",
+   "summary": "Repeating-key XOR challenge broken via known-plaintext attack using the '# RECEIPT --' file header. Recovered 8-byte key and decrypted the flag.",
+   "date": "Dec 2026",
+   "url": "hash-mismatch.md",
+   "tags": ["crypto", "xor"]
+  }
+ ],
  "contact": {
   "line": "Open to internships, CTF teams, and freelance.",
   "email": "PLACEHOLDER: add your email here",
@@ -780,6 +788,7 @@ function h(tag,cls,kids,attrs){
   return n;
 }
 function safeUrl(u){return typeof u==='string'&&/^https?:\/\//i.test(u.trim())?u.trim():''}
+function safeUrlRel(u){return typeof u==='string'&&u.trim()!==''?u.trim():''}
 function isEmail(e){return typeof e==='string'&&/^[^@\s:]+@[^@\s]+\.[^@\s]+$/.test(e.trim())}
 function link(href,text,sr){
   var a=h('a',null,[text],{href:href,target:'_blank',rel:'noopener noreferrer'});
@@ -835,7 +844,7 @@ if(events.length){
     if(e.date)m.appendChild(meta(ICON_CAL,[e.date]));
     if(e.level)m.appendChild(meta(ICON_LVL,['level: '+e.level]));
     if(safeUrl(e.eventUrl))m.appendChild(meta(null,[link(safeUrl(e.eventUrl),'ctftime →',e.name)]));
-    m.appendChild(safeUrl(e.writeupUrl)?meta(null,[link(safeUrl(e.writeupUrl),'read write-up →',e.name)]):meta(null,['write-up: coming soon']));
+    m.appendChild(safeUrlRel(e.writeupUrl)?meta(null,[link(safeUrlRel(e.writeupUrl),'read write-up →',e.name)]):meta(null,['write-up: coming soon']));
     if(e.team)m.appendChild(meta(null,['team: '+e.team]));
     return h('li','card ctf-card',[h('span','record',['#'+String(o.n).padStart(3,'0')],{'aria-hidden':'true'}),chips(e.categories,'categories'),h('h3',null,[e.name||'']),m]);
   }));
@@ -846,7 +855,7 @@ if(cp&&cpEl){cpEl.hidden=false;cpEl.appendChild(link(cp,'ctf profile →'))}
 /* writeups (empty list = one dimmed placeholder) */
 var wr=(D.writeups||[]);
 if(wr.length)fill('writeups-list',wr.map(function(w){
-  var u=safeUrl(w.url),foot=h('div','card-foot');
+  var u=safeUrlRel(w.url),foot=h('div','card-foot');
   if(w.date)foot.appendChild(h('span',null,[w.date]));
   if(u)foot.appendChild(link(u,'read →',w.title));
   return h('li','card',[h('h3',null,[w.title||'']),h('p',null,[w.summary||'']),w.tags&&w.tags.length?chips(w.tags,'tags'):null,foot.childNodes.length?foot:null]);
